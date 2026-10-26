@@ -4,6 +4,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Version matches `<Versi
 `OrbitMesh.Waze.csproj`, which is what gets published (see the repo root
 [README.md](../README.md#publishing)).
 
+## [1.1.6]
+
+### Fixed
+
+- The sample `settings.json` shipped `RefreshIntervalSeconds` as a JSON number, which the local
+  configuration loader rejects (it only accepts string values) - the package logged "Error while
+  loading the local configuration file" at startup. Now `"300"`.
+
 ## [1.1.5]
 
 ### Fixed
