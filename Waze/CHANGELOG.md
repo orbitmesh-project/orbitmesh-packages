@@ -4,6 +4,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Version matches `<Versi
 `OrbitMesh.Waze.csproj`, which is what gets published (see the repo root
 [README.md](../README.md#publishing)).
 
+## [1.1.5]
+
+### Fixed
+
+- `MonitoredRoutes` and `RefreshIntervalSeconds` were read by the code but never declared in
+  `PackageInfo.xml`, so a fresh install had no way to configure them and no `{FromPlace} to
+  {ToPlace}` telemetry item was ever produced (the kiosk travel-time widget stayed empty).
+
 ## [1.1.4]
 
 ### Changed

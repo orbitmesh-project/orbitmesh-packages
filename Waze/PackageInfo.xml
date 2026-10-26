@@ -32,6 +32,18 @@
         ]
       </defaultContent>
     </Setting>
+    <Setting name="MonitoredRoutes" type="JsonObject" isRequired="false" description="Routes between two named Places, polled periodically and pushed as a telemetry item named '{FromPlace} to {ToPlace}' (e.g. 'Home to Daycare')">
+      <defaultContent>
+        [
+          {
+            "FromPlace": "Example",
+            "ToPlace": "Example",
+            "Region": "Eu"
+          }
+        ]
+      </defaultContent>
+    </Setting>
+    <Setting name="RefreshIntervalSeconds" type="Int32" defaultValue="300" isRequired="false" description="Seconds between two refreshes of the monitored routes (minimum 30)" />
   </Settings>
   <Compatibility dotNetTargetPlatform="net10.0" />
 </Package>
