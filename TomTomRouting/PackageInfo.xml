@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Version is stamped from the .csproj Version property at build time - do not edit here. -->
+<Package Name="TomTomRouting" Version="0.0.0" Author="Elie Bertret"
+         URL="https://blog.forgelab.me"
+         Icon="route-icon.png"
+         Description="Travel times with live traffic between named places, via TomTom's official Routing API"
+         ExecutableFilename="OrbitMesh.TomTomRouting.dll"
+         Runtime="DotNet">
+  <Settings>
+    <Setting name="ApiKey" type="Password" isRequired="true"
+             description="TomTom API key (free at https://developer.tomtom.com) with the Routing API enabled" />
+    <Setting name="Places" type="JsonObject" isRequired="true" description="Named GPS points (Home, Daycare, Work...) - referenced by MonitoredRoutes and GetTravelTime">
+      <defaultContent>
+        [
+          {
+            "Name": "Example",
+            "Latitude": 0,
+            "Longitude": 0
+          }
+        ]
+      </defaultContent>
+    </Setting>
+    <Setting name="MonitoredRoutes" type="JsonObject" isRequired="false" description="Routes between two Places, polled periodically and pushed as a telemetry item named '{FromPlace} to {ToPlace}'. Days (e.g. Mon..Fri) and Start/End (local HH:mm) limit polling to a window to stay inside the free quota; omit them to poll all day">
+      <defaultContent>
+        [
+          {
+            "FromPlace": "Example",
+            "ToPlace": "Example",
+            "Days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+            "Start": "07:00",
+            "End": "09:00"
+          }
+        ]
+      </defaultContent>
+    </Setting>
+    <Setting name="RefreshIntervalSeconds" type="Int32" defaultValue="300" isRequired="false" description="Seconds between two refreshes of the monitored routes (minimum 30)" />
+  </Settings>
+  <Compatibility dotNetTargetPlatform="net10.0" />
+</Package>

@@ -1,0 +1,6 @@
+{
+  "ApiKey": "",
+  "Places": "[{ \"Name\": \"Example\", \"Latitude\": 0, \"Longitude\": 0 }]",
+  "MonitoredRoutes": "[{ \"FromPlace\": \"Example\", \"ToPlace\": \"Example\", \"Days\": [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], \"Start\": \"07:00\", \"End\": \"09:00\" }]",
+  "RefreshIntervalSeconds": "300"
+}

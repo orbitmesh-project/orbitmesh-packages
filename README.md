@@ -3,7 +3,8 @@
 Official OrbitMesh packages: [DayInfo](DayInfo/README.md), [ForecastIO](ForecastIO/README.md),
 [NetworkTools](NetworkTools/README.md), [Ntfy](Ntfy/README.md), [OnvifDoods](OnvifDoods/README.md),
 [OpenWeather](OpenWeather/README.md), [SonyBravia](SonyBravia/README.md), [Spotify](Spotify/README.md),
-[TPLinkSmartHome](TPLinkSmartHome/README.md), [Waze](Waze/README.md). Each is a consumer of the
+[TomTomRouting](TomTomRouting/README.md), [TPLinkSmartHome](TPLinkSmartHome/README.md),
+[Waze](Waze/README.md). Each is a consumer of the
 `OrbitMesh.Common` SDK (from the separate `orbitmesh` repo) - kept in its own repo since these
 version and publish independently of the platform itself. Each package has its own README and
 CHANGELOG; this file only covers what's shared across all of them.
