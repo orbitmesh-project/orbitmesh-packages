@@ -4,6 +4,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Version matches `<Versi
 `OrbitMesh.TomTomRouting.csproj`, which is what gets published (see the repo root
 [README.md](../README.md#publishing)).
 
+## [1.0.1]
+
+### Fixed
+
+- `Time` (minutes without traffic) was always equal to `RealTime`: TomTom only returns
+  `noTrafficTravelTimeInSeconds` when `computeTravelTimeFor=all` is requested, and the request did not
+  ask for it, so the fallback to the live-traffic time kicked in every time. Now requested - the
+  difference between `RealTime` and `Time` is the current traffic delay.
+
 ## [1.0.0]
 
 ### Added

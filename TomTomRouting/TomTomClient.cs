@@ -20,7 +20,7 @@ public sealed class TomTomClient(HttpClient httpClient)
     {
         var culture = CultureInfo.InvariantCulture;
         var locations = string.Create(culture, $"{fromLatitude:0.000000},{fromLongitude:0.000000}:{toLatitude:0.000000},{toLongitude:0.000000}");
-        var url = $"{BaseUrl}/{locations}/json?key={Uri.EscapeDataString(apiKey)}&traffic=true&routeType=fastest&travelMode=car";
+        var url = $"{BaseUrl}/{locations}/json?key={Uri.EscapeDataString(apiKey)}&traffic=true&computeTravelTimeFor=all&routeType=fastest&travelMode=car";
 
         using var response = await httpClient.GetAsync(url, cancellationToken);
         if (!response.IsSuccessStatusCode)
