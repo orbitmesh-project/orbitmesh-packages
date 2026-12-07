@@ -4,6 +4,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Version matches `<Versi
 `OrbitMesh.DayInfo.csproj`, which is what gets published (see the repo root
 [README.md](../README.md#publishing)).
 
+## [1.1.4]
+
+### Changed
+
+- `OrbitMesh.Common` bumped to 1.3.0 - the package can now be started by an Edge that proves itself with a key pair
+  (Server 1.6.0 and later): such an Edge gives it an access token in `ORBITMESH_PACKAGE_TOKENS` and an empty AccessKey,
+  which Common 1.2.x ignores - the package then connected with no credential and the Server refused it (HTTP 403). Still
+  works with an AccessKey, as before.
+
 ## [1.1.3]
 
 ### Changed
