@@ -2,10 +2,10 @@
 
 Each package now keeps its own changelog, matching its own `<Version>` - see
 [DayInfo](DayInfo/CHANGELOG.md), [ForecastIO](ForecastIO/CHANGELOG.md),
-[NetworkTools](NetworkTools/CHANGELOG.md), [Ntfy](Ntfy/CHANGELOG.md), [OnvifDoods](OnvifDoods/CHANGELOG.md),
+[HomeKit](HomeKit/CHANGELOG.md), [NetworkTools](NetworkTools/CHANGELOG.md), [Ntfy](Ntfy/CHANGELOG.md), [OnvifDoods](OnvifDoods/CHANGELOG.md),
 [OpenWeather](OpenWeather/CHANGELOG.md), [SonyBravia](SonyBravia/CHANGELOG.md),
 [Spotify](Spotify/CHANGELOG.md), [TomTomRouting](TomTomRouting/CHANGELOG.md),
-[TPLinkSmartHome](TPLinkSmartHome/CHANGELOG.md), [Waze](Waze/CHANGELOG.md).
+[TPLinkSmartHome](TPLinkSmartHome/CHANGELOG.md), [Waze](Waze/CHANGELOG.md), [Zigbee2Mqtt](Zigbee2Mqtt/CHANGELOG.md).
 
 ## cicd/build-packages.ps1
 

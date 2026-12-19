@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="DayInfo/OrbitMesh.DayInfo.csproj" />
   <Project Path="ForecastIO/OrbitMesh.ForecastIO.csproj" />
+  <Project Path="HomeKit/OrbitMesh.HomeKit.csproj" />
   <Project Path="NetworkTools/OrbitMesh.NetworkTools.csproj" />
   <Project Path="Ntfy/OrbitMesh.Ntfy.csproj" />
   <Project Path="OnvifDoods/OrbitMesh.OnvifDoods.csproj" />
@@ -10,4 +11,8 @@
   <Project Path="TomTomRouting/OrbitMesh.TomTomRouting.csproj" />
   <Project Path="TPLinkSmartHome/OrbitMesh.TPLinkSmartHome.csproj" />
   <Project Path="Waze/OrbitMesh.Waze.csproj" />
+  <Project Path="Zigbee2Mqtt/OrbitMesh.Zigbee2Mqtt.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="tests/OrbitMesh.HomeKit.Tests/OrbitMesh.HomeKit.Tests.csproj" />
+  </Folder>
 </Solution>
