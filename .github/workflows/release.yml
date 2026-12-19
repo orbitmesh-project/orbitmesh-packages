@@ -1,0 +1,67 @@
+# Actions > Release > Run workflow.
+# By default this is a DRY RUN: it prints the version, the commits and the release text
+# without changing anything. Untick "Dry run" to publish.
+#
+# Each package has its own tag, changelog and version. Publishing turns "## [Unreleased]" in
+# <Package>/CHANGELOG.md into "## [X.Y.Z] - date", writes X.Y.Z in the package's .csproj, commits,
+# tags <Package>-vX.Y.Z, creates the GitHub release, then starts publish-package.yml on that tag
+# (a tag pushed by a workflow with GITHUB_TOKEN does not start other workflows by itself). Only
+# the commits that touch the package's folder count for the bump.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to release
+        type: choice
+        options: [DayInfo, ForecastIO, NetworkTools, Ntfy, OnvifDoods, OpenWeather, SonyBravia, Spotify, TomTomRouting, TPLinkSmartHome, Waze]
+        required: true
+      bump:
+        description: Version bump (auto = from the feat/fix/security commits of the package)
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+      version:
+        description: "Explicit version (optional, e.g. 1.2.0). Replaces the bump above."
+        type: string
+        required: false
+      dry-run:
+        description: Dry run (publishes nothing)
+        type: boolean
+        default: true
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # changelog and version commit, tag, release
+  actions: write    # start publish-package.yml on the tag
+  checks: read      # make sure CI is green
+  statuses: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: forgelab-me/.github/actions/release@v1
+        with:
+          bump: ${{ inputs.bump }}
+          version: ${{ inputs.version }}
+          dry-run: ${{ inputs.dry-run }}
+          tag-prefix: ${{ inputs.package }}-v
+          changelog: ${{ inputs.package }}/CHANGELOG.md
+          paths: ${{ inputs.package }}
+          dispatch: publish-package.yml
+          # publish-package.yml refuses a tag that does not match the project's <Version>.
+          bump-command: |
+            set -e
+            pkg="${TAG%-v*}"
+            f="$pkg/OrbitMesh.$pkg.csproj"
+            sed -i "0,/<Version>[^<]*<\/Version>/s//<Version>${VERSION}<\/Version>/" "$f"
+            grep -q "<Version>${VERSION}</Version>" "$f"
