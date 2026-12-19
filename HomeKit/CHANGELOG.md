@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Version matches `<Versi
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-19
+
 ### Added
 
 - A successful connection to the gateway is now logged ("Connected to the hap-gateway: 4 accessory(ies), 4 exposed as
