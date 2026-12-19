@@ -15,7 +15,7 @@ on:
       package:
         description: Package to release
         type: choice
-        options: [DayInfo, ForecastIO, NetworkTools, Ntfy, OnvifDoods, OpenWeather, SonyBravia, Spotify, TomTomRouting, TPLinkSmartHome, Waze]
+        options: [DayInfo, ForecastIO, HomeKit, NetworkTools, Ntfy, OnvifDoods, OpenWeather, SonyBravia, Spotify, TomTomRouting, TPLinkSmartHome, Waze, Zigbee2Mqtt]
         required: true
       bump:
         description: Version bump (auto = from the feat/fix/security commits of the package)
