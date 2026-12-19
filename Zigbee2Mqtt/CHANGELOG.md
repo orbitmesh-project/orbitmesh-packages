@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Version matches `<Versi
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-19
+
 ### Added
 
 - First version: Zigbee switches, plugs, lights and sensors from a Zigbee2MQTT bridge, over MQTT.
