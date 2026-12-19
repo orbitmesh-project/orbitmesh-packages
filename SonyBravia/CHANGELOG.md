@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Version matches `<Versi
 `OrbitMesh.SonyBravia.csproj`, which is what gets published (see the repo root
 [README.md](../README.md#publishing)).
 
+## [Unreleased]
+
 ## [1.1.4]
 
 ### Changed

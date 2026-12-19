@@ -18,8 +18,8 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to publish, e.g. DayInfo-v1.2.0'
-        required: true
+        description: 'Tag to publish, e.g. DayInfo-v1.2.0 (default: the tag the run is started on)'
+        required: false
 
 permissions:
   contents: read
