@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Version is stamped from the .csproj Version property at build time - do not edit here. -->
+<Package Name="Zigbee2Mqtt" Version="0.0.0" Author="Elie Bertret"
+         URL="https://github.com/orbitmesh-project/orbitmesh-packages"
+         Icon="zigbee-icon.png"
+         Description="Zigbee sensors and switches through a Zigbee2MQTT bridge (MQTT) - exposes them as telemetry items and lets you switch them on/off"
+         ExecutableFilename="OrbitMesh.Zigbee2Mqtt.dll"
+         Runtime="DotNet">
+  <Settings>
+    <Setting name="MqttHost" type="String" isRequired="true" defaultValue="localhost"
+             description="Host name or IP address of the MQTT broker Zigbee2MQTT publishes to (usually Mosquitto, on the same device as the Zigbee adapter)." />
+    <Setting name="MqttPort" type="Int32" isRequired="false" defaultValue="1883"
+             description="Port of the MQTT broker (1883 plain, 8883 for TLS)." />
+    <Setting name="MqttUseTls" type="Boolean" isRequired="false" defaultValue="false"
+             description="Connect to the broker over TLS." />
+    <Setting name="MqttUsername" type="String" isRequired="false"
+             description="Broker user name. Leave both MqttUsername and MqttPassword empty for a broker that accepts anonymous clients." />
+    <Setting name="MqttPassword" type="Password" isRequired="false"
+             description="Paired with MqttUsername - see there." />
+    <Setting name="BaseTopic" type="String" isRequired="false" defaultValue="zigbee2mqtt"
+             description="Zigbee2MQTT's base topic (mqtt.base_topic in its configuration.yaml)." />
+  </Settings>
+  <Compatibility dotNetTargetPlatform="net10.0" />
+</Package>

@@ -1,0 +1,8 @@
+{
+  "MqttHost": "localhost",
+  "MqttPort": "1883",
+  "MqttUseTls": "false",
+  "MqttUsername": "",
+  "MqttPassword": "",
+  "BaseTopic": "zigbee2mqtt"
+}
